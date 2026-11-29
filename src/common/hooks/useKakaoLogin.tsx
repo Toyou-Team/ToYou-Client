@@ -3,7 +3,7 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 
 import { startKakaoLogin, useKakaoTokenLoginMutation } from '@/common/apis/auth';
-import { ApiError } from '@/common/apis/client';
+import { hasErrorCode } from '@/common/apis/client';
 import { AUTH_ERROR_CODE } from '@/common/apis/constants/error-code';
 import { getKakaoLoginMode, parseKakaoAppResult, requestKakaoAppSignIn } from '@/common/apis/kakaoSignIn';
 import { useAccountUnavailable } from '@/common/hooks/useAccountUnavailable';
@@ -44,25 +44,23 @@ export function useKakaoLogin() {
     try {
       if (!(await handleSignInResult(await login(accessToken), 'kakao'))) openMessage('SIGNUP_UNAVAILABLE');
     } catch (error) {
-      const code = error instanceof ApiError ? error.code : undefined;
-
       // 서버가 앱 로그인을 끈 환경. 토큰을 쓰기 전에 거절되므로 웹 로그인으로 이어간다
-      if (code === AUTH_ERROR_CODE.KAKAO_NATIVE_LOGIN_DISABLED) {
+      if (hasErrorCode(error, AUTH_ERROR_CODE.KAKAO_NATIVE_LOGIN_DISABLED)) {
         startKakaoLogin();
         return;
       }
 
-      if (code === AUTH_ERROR_CODE.ACCOUNT_UNAVAILABLE) {
-        handleAccountUnavailable(error as Error);
+      if (hasErrorCode(error, AUTH_ERROR_CODE.ACCOUNT_UNAVAILABLE)) {
+        handleAccountUnavailable(error);
         return;
       }
 
-      if (code === AUTH_ERROR_CODE.AGE_RESTRICTED) {
+      if (hasErrorCode(error, AUTH_ERROR_CODE.AGE_RESTRICTED)) {
         openMessage('AGE_RESTRICTED');
         return;
       }
 
-      openMessage(code === AUTH_ERROR_CODE.KAKAO_UNAVAILABLE ? 'KAKAO_DOWN' : 'FAILED');
+      openMessage(hasErrorCode(error, AUTH_ERROR_CODE.KAKAO_UNAVAILABLE) ? 'KAKAO_DOWN' : 'FAILED');
     }
   };
 
