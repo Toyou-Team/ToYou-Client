@@ -1,7 +1,7 @@
 'use client';
 
 import { useAppleLoginMutation } from '@/common/apis/auth';
-import { ApiError } from '@/common/apis/client';
+import { hasErrorCode } from '@/common/apis/client';
 import { AUTH_ERROR_CODE } from '@/common/apis/constants/error-code';
 import { useAccountUnavailable } from '@/common/hooks/useAccountUnavailable';
 import { useAlertModal } from '@/common/hooks/useAlertModal';
@@ -30,14 +30,12 @@ export function useAppleLogin() {
     try {
       if (!(await handleSignInResult(await login(payload), 'apple'))) openMessage('SIGNUP_UNAVAILABLE');
     } catch (error) {
-      const code = error instanceof ApiError ? error.code : undefined;
-
-      if (code === AUTH_ERROR_CODE.ACCOUNT_UNAVAILABLE) {
-        handleAccountUnavailable(error as Error);
+      if (hasErrorCode(error, AUTH_ERROR_CODE.ACCOUNT_UNAVAILABLE)) {
+        handleAccountUnavailable(error);
         return;
       }
 
-      openMessage(code === AUTH_ERROR_CODE.APPLE_UNAVAILABLE ? 'APPLE_DOWN' : 'RETRY');
+      openMessage(hasErrorCode(error, AUTH_ERROR_CODE.APPLE_UNAVAILABLE) ? 'APPLE_DOWN' : 'RETRY');
     }
   };
 

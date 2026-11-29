@@ -10,11 +10,9 @@ import { hasErrorCode } from '@/common/apis/client';
 import { ACCOUNT_SUSPENDED, CHARGE_ALERT_CONDITIONS_NOT_MET } from '@/common/apis/constants/error-code';
 import { useAlertModal } from '@/common/hooks/useAlertModal';
 import { useConfirmModal } from '@/common/hooks/useConfirmModal';
-import { useModal } from '@/common/hooks/useModal';
 import { BottomSheet } from '@/components/common/BottomSheet/BottomSheet';
 import Button from '@/components/common/Button/Button';
 import { buttonStyle } from '@/components/common/Button/button.css';
-import { Modal } from '@/components/common/Modal/Modal';
 import { ChocoWeek } from '@/components/choco/ChocoWeek/ChocoWeek';
 
 import * as styles from './chocoSheet.css';
@@ -69,7 +67,6 @@ export function ChocoSheet({ isOpen, onClose }: ChocoSheetProps) {
 // 시트가 열릴 때만 마운트되어 열 때마다 새로 조회한다
 function ChocoSummary() {
   const router = useRouter();
-  const { open } = useModal();
   const openConfirm = useConfirmModal();
   const openAlert = useAlertModal();
   const { data: summary, refetch } = useChocolateSummaryQuery();
@@ -90,22 +87,18 @@ function ChocoSummary() {
   const countdownTo = hasTodayChoco ? summary.nextExpirationAt : summary.nextDailyGrantAt;
 
   const openNotifyDoneModal = (grantedAmount: number) =>
-    open(({ close }) => (
-      <Modal
-        title="알림 신청 완료"
-        description={
-          <>
-            신청해 주셔서 감사해요.
-            <br />
-            충전 기능이 열리면 푸시 알림으로 알려드릴게요.
-          </>
-        }
-        subDescription={grantedAmount > 0 ? `초코 ${grantedAmount}개를 선물로 드렸어요.` : undefined}
-        confirmText="완료"
-        onConfirm={close}
-        onClose={close}
-      />
-    ));
+    openAlert({
+      title: '알림 신청 완료',
+      description: (
+        <>
+          신청해 주셔서 감사해요.
+          <br />
+          충전 기능이 열리면 푸시 알림으로 알려드릴게요.
+        </>
+      ),
+      subDescription: grantedAmount > 0 ? `초코 ${grantedAmount}개를 선물로 드렸어요.` : undefined,
+      confirmText: '완료',
+    });
 
   // 기기 알림/광고성 수신 동의는 설정 화면에서 켠다
   const openTurnOnModal = () =>

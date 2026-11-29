@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 
 import { useIdentityVerificationMutation } from '@/common/apis/auth';
-import { ApiError } from '@/common/apis/client';
+import { hasErrorCode } from '@/common/apis/client';
 import { AUTH_ERROR_CODE } from '@/common/apis/constants/error-code';
 import { registrationTokenStore } from '@/common/apis/token';
 import { useAlertModal } from '@/common/hooks/useAlertModal';
@@ -28,13 +28,11 @@ export default function SignupVerifyPage() {
     startVerification(registrationToken, {
       onSuccess: ({ launchUrl, launch }) => openKgInicis(launchUrl, launch),
       onError: (error) => {
-        const code = error instanceof ApiError ? error.code : undefined;
-
-        if (code === AUTH_ERROR_CODE.REGISTRATION_TOKEN_INVALID) {
+        if (hasErrorCode(error, AUTH_ERROR_CODE.REGISTRATION_TOKEN_INVALID)) {
           router.replace('/');
           return;
         }
-        if (code === AUTH_ERROR_CODE.CONSENT_REQUIRED) {
+        if (hasErrorCode(error, AUTH_ERROR_CODE.CONSENT_REQUIRED)) {
           router.replace('/signup/terms');
           return;
         }

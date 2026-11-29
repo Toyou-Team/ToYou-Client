@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { TrackEvent } from '@/components/analytics/TrackEvent/TrackEvent';
 import { toAnalyticsGender, trackEvent } from '@/common/analytics/gtm';
 import { useOnboardingMutation } from '@/common/apis/auth';
-import { ApiError } from '@/common/apis/client';
+import { hasErrorCode } from '@/common/apis/client';
 import { CONTENT_ERROR_CODE, PROFILE_ERROR_CODE } from '@/common/apis/constants/error-code';
 import { getProfile, useUploadProfileImageMutation } from '@/common/apis/profile';
 import { clearSignupData, loginProviderStore, signupDraftStore } from '@/common/apis/token';
@@ -95,16 +95,17 @@ export default function SignUpProfileImagePage() {
           else goOnboarding();
         },
         onError: (error) => {
-          const code = error instanceof ApiError ? error.code : undefined;
-
           // 금칙어/연락처는 닉네임 화면에서 안내
-          if (code === CONTENT_ERROR_CODE.FORBIDDEN_WORD || code === CONTENT_ERROR_CODE.EXTERNAL_CONTACT) {
+          if (hasErrorCode(error, CONTENT_ERROR_CODE.FORBIDDEN_WORD, CONTENT_ERROR_CODE.EXTERNAL_CONTACT)) {
             signupDraftStore.patch({ nicknameError: getNicknameServerError(error) });
             router.replace('/signup/nickname');
             return;
           }
 
-          alertAndGo(error.message, code === PROFILE_ERROR_CODE.NICKNAME_TAKEN ? '/signup/nickname' : undefined);
+          alertAndGo(
+            error.message,
+            hasErrorCode(error, PROFILE_ERROR_CODE.NICKNAME_TAKEN) ? '/signup/nickname' : undefined,
+          );
         },
       },
     );
