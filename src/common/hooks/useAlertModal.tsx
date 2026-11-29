@@ -8,6 +8,8 @@ import { Modal } from '@/components/common/Modal/Modal';
 interface AlertOptions {
   title: string;
   description?: ReactNode;
+  subDescription?: ReactNode;
+  confirmText?: string;
   // 확인 버튼을 눌렀을 때만 실행
   onConfirm?: () => void;
   // 확인·ESC 어느 쪽으로 닫아도 실행
@@ -19,7 +21,7 @@ export function useAlertModal() {
   const { open } = useModal();
 
   return useCallback(
-    ({ title, description, onConfirm, onClose }: AlertOptions) =>
+    ({ confirmText = '확인', onConfirm, onClose, ...props }: AlertOptions) =>
       open(({ close }) => {
         const handleClose = () => {
           close();
@@ -28,9 +30,8 @@ export function useAlertModal() {
 
         return (
           <Modal
-            title={title}
-            description={description}
-            confirmText="확인"
+            {...props}
+            confirmText={confirmText}
             onConfirm={() => {
               handleClose();
               onConfirm?.();
