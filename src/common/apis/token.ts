@@ -31,6 +31,16 @@ export const accessTokenStore = {
   },
 };
 
+// 값이 깨져 있으면 없는 것으로 본다
+const parseJson = <T>(raw: string | null): T | null => {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+};
+
 const webStore = (getStorage: () => Storage, key: string) => ({
   get: () => (isBrowser() ? getStorage().getItem(key) : null),
   set: (value: string) => {
@@ -56,7 +66,7 @@ export const kakaoProfileStore = {
   get: (): KakaoProfileSuggestion | null => {
     if (!isBrowser()) return null;
     const raw = window.sessionStorage.getItem(KAKAO_PROFILE_KEY);
-    return raw ? (JSON.parse(raw) as KakaoProfileSuggestion) : null;
+    return parseJson<KakaoProfileSuggestion>(raw);
   },
   set: (profile: KakaoProfileSuggestion) => {
     if (isBrowser()) window.sessionStorage.setItem(KAKAO_PROFILE_KEY, JSON.stringify(profile));
@@ -84,7 +94,7 @@ export const withdrawalReasonStore = {
   get: (): WithdrawalReasonPayload => {
     if (!isBrowser()) return {};
     const raw = window.sessionStorage.getItem(WITHDRAWAL_REASON_KEY);
-    return raw ? (JSON.parse(raw) as WithdrawalReasonPayload) : {};
+    return parseJson<WithdrawalReasonPayload>(raw) ?? {};
   },
   set: (payload: WithdrawalReasonPayload) => {
     if (isBrowser()) window.sessionStorage.setItem(WITHDRAWAL_REASON_KEY, JSON.stringify(payload));
@@ -98,7 +108,7 @@ export const signupDraftStore = {
   get: (): SignupDraft => {
     if (!isBrowser()) return {};
     const raw = window.sessionStorage.getItem(SIGNUP_DRAFT_KEY);
-    return raw ? (JSON.parse(raw) as SignupDraft) : {};
+    return parseJson<SignupDraft>(raw) ?? {};
   },
   patch: (partial: SignupDraft) => {
     if (!isBrowser()) return;

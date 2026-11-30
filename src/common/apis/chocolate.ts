@@ -60,11 +60,12 @@ export const CHOCOLATE_SUMMARY_QUERY_KEY = ['chocolates', 'summary'] as const;
 export const getChocolateSummary = () => request<ChocolateSummary>('get', '/api/v1/chocolates/summary');
 
 // 시트를 열 때마다 새로 조회하고, 헤더 배지 잔액도 맞춘다
-export const useChocolateSummaryQuery = () => {
+export const useChocolateSummaryQuery = (enabled: boolean) => {
   const queryClient = useQueryClient();
 
   return useQuery({
     queryKey: CHOCOLATE_SUMMARY_QUERY_KEY,
+    enabled,
     queryFn: async () => {
       const summary = await getChocolateSummary();
       syncChocolateBalance(queryClient, summary.balance);

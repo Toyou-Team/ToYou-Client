@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { getScreenName, trackEvent } from '@/common/analytics/gtm';
-import { useChargeAlertMutation, useChocolateSummaryQuery } from '@/common/apis/chocolate';
+import { type ChocolateSummary, useChargeAlertMutation, useChocolateSummaryQuery } from '@/common/apis/chocolate';
 import { hasErrorCode } from '@/common/apis/client';
 import { ACCOUNT_SUSPENDED, CHARGE_ALERT_CONDITIONS_NOT_MET } from '@/common/apis/constants/error-code';
 import { useAlertModal } from '@/common/hooks/useAlertModal';
@@ -48,9 +48,11 @@ function Countdown({ to, onEnd }: { to: string; onEnd: () => void }) {
 }
 
 export function ChocoSheet({ isOpen, onClose }: ChocoSheetProps) {
+  const { data: summary, refetch } = useChocolateSummaryQuery(isOpen);
+
   return (
     <BottomSheet
-      isOpen={isOpen}
+      isOpen={isOpen && summary !== undefined}
       onClose={onClose}
       title="내 초코"
       headerAction={
@@ -59,20 +61,16 @@ export function ChocoSheet({ isOpen, onClose }: ChocoSheetProps) {
         </button>
       }
     >
-      <ChocoSummary />
+      {summary && <ChocoSummary summary={summary} refetch={refetch} />}
     </BottomSheet>
   );
 }
 
-// 시트가 열릴 때만 마운트되어 열 때마다 새로 조회한다
-function ChocoSummary() {
+function ChocoSummary({ summary, refetch }: { summary: ChocolateSummary; refetch: () => void }) {
   const router = useRouter();
   const openConfirm = useConfirmModal();
   const openAlert = useAlertModal();
-  const { data: summary, refetch } = useChocolateSummaryQuery();
   const { mutate: requestChargeAlert, isPending: isRequesting } = useChargeAlertMutation();
-
-  if (!summary) return null;
 
   const { balance, todayDaily, firstLetterBonusRemainingAmount, firstLetterWrittenAt, dailyGrantAmount, chargeAlert } =
     summary;
