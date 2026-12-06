@@ -5,17 +5,12 @@ import { use, useEffect, useRef, useState } from 'react';
 import { trackEvent } from '@/common/analytics/gtm';
 import Button from '@/components/common/Button/Button';
 import * as styles from './write-letter.css';
-import { IcClose, IcImage, IcMusic, IcXNeutral600 } from '@/assets/icons';
+import { IcClose, IcImage, IcMusic } from '@/assets/icons';
 import { ImageActionSheet } from '@/components/signup/profile-image/ImageActionSheet/ImageActionSheet';
 import { MusicPicker } from '@/components/write-letter/MusicPicker/MusicPicker';
+import { SelectedTrackChip } from '@/components/write-letter/SelectedTrackChip/SelectedTrackChip';
 import type { SpotifyTrack } from '@/common/apis/music';
-import {
-  deleteLetterImage,
-  useContentCheckMutation,
-  useCreateLetterMutation,
-  useUploadLetterImageMutation,
-  useWritingPromptQuery,
-} from '@/common/apis/letter';
+import { useContentCheckMutation, useCreateLetterMutation, useWritingPromptQuery } from '@/common/apis/letter';
 import { useAccountStatusQuery } from '@/common/apis/auth';
 import { ApiError, hasErrorCode, hasErrorStatus } from '@/common/apis/client';
 import { ACCOUNT_SUSPENDED_EVENT } from '@/components/restriction/AccountStatusGate/AccountStatusGate';
@@ -25,9 +20,9 @@ import { useSendMessageMutation } from '@/common/apis/conversation';
 import { useReplyMutation } from '@/common/apis/delivery';
 import { useAlertModal } from '@/common/hooks/useAlertModal';
 import { useConfirmModal } from '@/common/hooks/useConfirmModal';
+import { useLetterImage } from '@/common/hooks/useLetterImage';
 import { usePhotoPicker } from '@/common/hooks/usePhotoPicker';
 import { showToast } from '@/components/common/Toast/Toast';
-import { decodeImage, isDarkImageTop } from '@/utils/image';
 import { countChars, sliceChars } from '@/utils/text';
 import { useRouter } from 'next/navigation';
 
@@ -48,23 +43,26 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
   const { mutate: createLetter, isPending: isCreating } = useCreateLetterMutation();
   const { mutate: sendReply, isPending: isReplying } = useReplyMutation();
   const { mutate: sendMessage, isPending: isSendingMessage } = useSendMessageMutation();
-  const { mutate: uploadImage, isPending: isUploadingImage } = useUploadLetterImageMutation();
   const { mutate: checkContent, isPending: isCheckingContent } = useContentCheckMutation();
   const isSending = isCreating || isReplying || isSendingMessage || isCheckingContent;
 
   const [message, setMessage] = useState('');
-  const [backgroundImage, setBackgroundImage] = useState<string | null>(null);
-  // 업로드가 끝난 사진의 key. 편지를 보내기 전까지는 편지에 연결되지 않은 상태
-  const [imageObjectKey, setImageObjectKey] = useState<string | null>(null);
-  const [isDarkImage, setIsDarkImage] = useState<boolean>();
   const [isImageActionSheetOpen, setIsImageActionSheetOpen] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState<SpotifyTrack | null>(null);
   const [isMusicPickerOpen, setIsMusicPickerOpen] = useState(false);
 
   // 같은 답장을 재전송할 때는 같은 id 를 쓰고, 내용을 고치면 새로 만든다
   const clientMessageIdRef = useRef<string | null>(null);
-  // 마지막으로 고른 사진의 미리보기 주소
-  const latestPreviewRef = useRef<string | null>(null);
+
+  const {
+    backgroundImage,
+    imageObjectKey,
+    isDarkImage,
+    isUploadingImage,
+    selectImage,
+    removeImage,
+    discardUploadedImage,
+  } = useLetterImage();
 
   const messageLength = countChars(message);
   const isValidBody = countChars(message.trim()) >= MIN_LENGTH;
@@ -78,21 +76,6 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
     window.dispatchEvent(new Event(ACCOUNT_SUSPENDED_EVENT));
     router.back();
   }, [isRestricted, router]);
-
-  // 교체된 미리보기 메모리 해제
-  useEffect(
-    () => () => {
-      if (backgroundImage) URL.revokeObjectURL(backgroundImage);
-    },
-    [backgroundImage],
-  );
-
-  // 사진을 지우거나 바꾸거나 작성을 취소하면, 편지에 연결되지 않은 업로드 사진을 지운다
-  const discardUploadedImage = () => {
-    if (imageObjectKey) deleteLetterImage(imageObjectKey);
-    setImageObjectKey(null);
-    clientMessageIdRef.current = null;
-  };
 
   const handleClose = () => {
     discardUploadedImage();
@@ -192,29 +175,9 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
     }
   };
 
-  const clearPreview = () => {
-    latestPreviewRef.current = null;
-    setBackgroundImage(null);
-  };
-
   const handleImageSelect = (file: File) => {
-    discardUploadedImage();
-
-    const previewUrl = URL.createObjectURL(file);
-    latestPreviewRef.current = previewUrl;
-    decodeImage(previewUrl).then(() => {
-      if (latestPreviewRef.current === previewUrl) setBackgroundImage(previewUrl);
-      else URL.revokeObjectURL(previewUrl);
-    });
-    isDarkImageTop(file).then(setIsDarkImage);
-
-    uploadImage(file, {
-      onSuccess: ({ key }) => setImageObjectKey(key),
-      onError: (error) => {
-        clearPreview();
-        openAlert({ title: '사진을 올리지 못했어요', description: error.message });
-      },
-    });
+    clientMessageIdRef.current = null;
+    selectImage(file);
   };
 
   const { fileInputRef, openPicker, handleFileChange } = usePhotoPicker(handleImageSelect);
@@ -234,8 +197,8 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
   };
 
   const handleDeleteImage = () => {
-    discardUploadedImage();
-    clearPreview();
+    clientMessageIdRef.current = null;
+    removeImage();
     setIsImageActionSheetOpen(false);
   };
 
@@ -311,32 +274,7 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
           </span>
         </div>
 
-        {selectedTrack && (
-          <div className={styles.selectedTrackChip}>
-            {selectedTrack.albumImageUrl ? (
-              <img src={selectedTrack.albumImageUrl} alt="" className={styles.selectedTrackImage} />
-            ) : (
-              <span className={styles.selectedTrackImage} />
-            )}
-
-            <div className={styles.selectedTrackInfo}>
-              <div className={styles.selectedTrackTitleRow}>
-                <p className={styles.selectedTrackTitle}>{selectedTrack.title}</p>
-
-                <button
-                  type="button"
-                  className={styles.removeTrackButton}
-                  onClick={() => handleSelectTrack(null)}
-                  aria-label="음악 제거"
-                >
-                  <IcXNeutral600 />
-                </button>
-              </div>
-
-              <p className={styles.selectedTrackArtist}>{selectedTrack.artists.join(', ')}</p>
-            </div>
-          </div>
-        )}
+        {selectedTrack && <SelectedTrackChip track={selectedTrack} onRemove={() => handleSelectTrack(null)} />}
 
         <div className={styles.attachments}>
           <button
