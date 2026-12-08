@@ -5,5 +5,5 @@ export const carousel = style({
 });
 
 globalStyle(`${carousel} .swiper-slide`, {
-  width: '29rem',
+  width: '30rem',
 });

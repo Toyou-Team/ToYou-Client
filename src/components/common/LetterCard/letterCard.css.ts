@@ -33,8 +33,8 @@ export const profileWrapper = style({
 
 export const profileImage = style({
   position: 'relative',
-  width: '4.3rem',
-  height: '4.3rem',
+  width: '4.1rem',
+  height: '4.1rem',
   overflow: 'hidden',
   flexShrink: 0,
 
@@ -44,6 +44,16 @@ export const profileImage = style({
 
 export const profileImg = style({
   objectFit: 'cover',
+});
+
+export const profileImageWithIcon = style({
+  backgroundColor: 'transparent',
+});
+
+export const profileIcon = style({
+  display: 'block',
+  width: '100%',
+  height: '100%',
 });
 
 export const nickname = style({
