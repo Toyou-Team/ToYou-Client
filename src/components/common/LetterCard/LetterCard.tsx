@@ -1,6 +1,8 @@
 import Image, { StaticImageData } from 'next/image';
 import clsx from 'clsx';
 
+import { IcProfileImage } from '@/assets/icons';
+
 import * as styles from './letterCard.css';
 import { LetterSong } from '@/types/letterCardTypes';
 
@@ -14,6 +16,7 @@ interface LetterCardProps {
   backgroundImage?: string | StaticImageData;
   isDarkBackground?: boolean;
   profileImageSize?: number;
+  showProfileIcon?: boolean;
   expiresText?: string;
   width?: number;
   height?: number;
@@ -28,7 +31,8 @@ export function LetterCard({
   profileImage,
   backgroundImage,
   isDarkBackground = false,
-  profileImageSize = 4.3,
+  profileImageSize = 4.1,
+  showProfileIcon = false,
   expiresText = '3일 후 사라져요!',
   width,
   height = 40,
@@ -57,14 +61,16 @@ export function LetterCard({
 
       <section className={styles.profileWrapper}>
         <div
-          className={styles.profileImage}
+          className={clsx(styles.profileImage, !profileImage && showProfileIcon && styles.profileImageWithIcon)}
           style={{
             width: `${profileImageSize}rem`,
             height: `${profileImageSize}rem`,
           }}
         >
-          {profileImage && (
+          {profileImage ? (
             <Image {...IMAGE_PROPS} src={profileImage} alt={`${nickname}의 프로필`} className={styles.profileImg} />
+          ) : (
+            showProfileIcon && <IcProfileImage className={styles.profileIcon} />
           )}
         </div>
 
