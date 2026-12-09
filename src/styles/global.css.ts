@@ -97,6 +97,7 @@ globalStyle(':root', {
 
 // 배경이 투명하면 iOS 스와이프 뒤로가기 화면에서 검게 찍혀서 앱 배경색을 깐다
 globalStyle('html', {
+  overscrollBehavior: 'none',
   backgroundColor: color.neutral_50,
   WebkitTouchCallout: 'none',
   WebkitTapHighlightColor: 'rgb(0 0 0 / 0%)',
