@@ -78,7 +78,7 @@ export default function WithdrawConfirmPage() {
 
   return (
     <div className={styles.pageWrapper}>
-      <Header bordered left={<BackButton />} center={<span className={styles.headerTitle}>회원 탈퇴</span>} />
+      <Header bordered left={<BackButton />} center="회원 탈퇴" />
 
       <main className={styles.content}>
         <h1 className={styles.title}>

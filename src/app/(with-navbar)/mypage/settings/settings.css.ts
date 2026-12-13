@@ -10,11 +10,6 @@ export const pageWrapper = style({
   width: '100%',
 });
 
-export const headerTitle = style({
-  ...vars.fontStyles.title,
-  color: vars.color.neutral_950,
-});
-
 export const content = style({
   display: 'flex',
   flexDirection: 'column',

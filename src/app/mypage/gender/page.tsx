@@ -30,7 +30,7 @@ export default function MyPageGenderPage() {
 
   return (
     <div className={styles.pageWrapper}>
-      <Header bordered left={<BackButton />} center={<span className={styles.titleText}>받는 사람 성별</span>} />
+      <Header bordered left={<BackButton />} center="받는 사람 성별" />
 
       <main className={styles.content}>
         <p className={styles.description}>편지를 받고 싶은 사람의 성별을 선택해요.</p>

@@ -105,7 +105,7 @@ export default function MyPageEditPage() {
     <div className={styles.pageWrapper}>
       <Header
         left={<BackButton />}
-        center={<span className={styles.titleText}>프로필 수정</span>}
+        center="프로필 수정"
         right={
           <button
             type="button"

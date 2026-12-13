@@ -81,7 +81,7 @@ export function MusicPicker({ initialTrack, onClose, onConfirm }: MusicPickerPro
       <Header
         bordered
         left={<IconButton icon={<IcChevronLeft />} label="뒤로가기" onClick={onClose} />}
-        center={<span className={styles.titleText}>음악 선택</span>}
+        center="음악 선택"
       />
 
       <div className={styles.searchFieldWrapper}>

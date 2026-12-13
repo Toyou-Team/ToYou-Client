@@ -114,7 +114,7 @@ export default function ConversationLetterPage() {
       <Header
         isOnDark={!!activeMessage.image?.isDark}
         left={<BackButton />}
-        center={<span className={styles.titleText}>{getPartnerNickname(conversation.partner)}</span>}
+        center={getPartnerNickname(conversation.partner)}
         right={
           !activeMessage.isMine &&
           !conversation.partner.isWithdrawn && (
