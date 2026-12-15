@@ -6,7 +6,7 @@ import { trackEvent } from '@/common/analytics/gtm';
 import Button from '@/components/common/Button/Button';
 import * as styles from './write-letter.css';
 import { IcClose, IcImage, IcMusic } from '@/assets/icons';
-import { ImageActionSheet } from '@/components/signup/profile-image/ImageActionSheet/ImageActionSheet';
+import { ImageActionSheet } from '@/components/common/ImageActionSheet/ImageActionSheet';
 import { MusicPicker } from '@/components/write-letter/MusicPicker/MusicPicker';
 import { SelectedTrackChip } from '@/components/write-letter/SelectedTrackChip/SelectedTrackChip';
 import type { SpotifyTrack } from '@/common/apis/music';

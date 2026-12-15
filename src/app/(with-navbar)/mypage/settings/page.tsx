@@ -8,7 +8,7 @@ import { usePushSettings } from '@/common/hooks/usePushSettings';
 import { BackButton } from '@/components/common/BackButton/BackButton';
 import { Header } from '@/components/common/Header/Header';
 import { Toggle } from '@/components/common/Toggle/Toggle';
-import { PolicySheet } from '@/components/signup/terms/PolicySheet/PolicySheet';
+import { PolicySheet } from '@/components/policy/PolicySheet/PolicySheet';
 import { AGREE_DATA } from '@/constants';
 
 import * as styles from './settings.css';

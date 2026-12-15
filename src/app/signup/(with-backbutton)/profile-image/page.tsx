@@ -14,7 +14,7 @@ import { useAlertModal } from '@/common/hooks/useAlertModal';
 import Button from '@/components/common/Button/Button';
 import { showToast } from '@/components/common/Toast/Toast';
 import { MemoizedStepIcon } from '@/components/signup/stepIcon/StepIcon';
-import { ImageUpload } from '@/components/signup/profile-image/ImageUpload/ImageUpload';
+import { ImageUpload } from '@/components/profile/ImageUpload/ImageUpload';
 import { formatDotDate } from '@/utils/date';
 
 import { getNicknameServerError } from '@/utils/nickname';
