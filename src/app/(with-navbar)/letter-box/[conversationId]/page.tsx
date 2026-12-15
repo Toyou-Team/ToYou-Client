@@ -75,7 +75,7 @@ export default function ConversationPage() {
       <Header
         bordered
         left={<BackButton link="/letter-box" />}
-        center={<span className={styles.titleText}>{getPartnerNickname(conversation.partner)}</span>}
+        center={getPartnerNickname(conversation.partner)}
         right={<IconButton icon={<IcMore />} label="더보기" onClick={() => setIsMenuSheetOpen(true)} />}
       />
 

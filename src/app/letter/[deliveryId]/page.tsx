@@ -119,7 +119,7 @@ export default function LetterPage() {
       <Header
         isOnDark={!!letter.image?.isDark}
         left={<BackButton />}
-        center={<span className={styles.titleText}>{letter.author.nickname}</span>}
+        center={letter.author.nickname}
         right={<IconButton icon={<IcMore />} label="더보기" onClick={() => setIsReportBlockSheetOpen(true)} />}
       />
 

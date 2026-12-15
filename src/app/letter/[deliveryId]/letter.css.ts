@@ -22,10 +22,6 @@ globalStyle(`${page} > header`, {
   backgroundColor: 'transparent',
 });
 
-export const titleText = style({
-  ...vars.fontStyles.title,
-});
-
 export const content = style({
   display: 'flex',
   flexDirection: 'column',

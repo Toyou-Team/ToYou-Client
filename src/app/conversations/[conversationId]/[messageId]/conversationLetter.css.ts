@@ -20,10 +20,6 @@ globalStyle(`${page} > header`, {
   backgroundColor: 'transparent',
 });
 
-export const titleText = style({
-  ...vars.fontStyles.title,
-});
-
 export const track = style({
   width: '100%',
   height: '100%',

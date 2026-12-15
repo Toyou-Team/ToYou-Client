@@ -88,7 +88,7 @@ export function ReportForm({ report, isPending, openBlockConfirm, notFoundPath }
 
   return (
     <div className={styles.pageWrapper}>
-      <Header bordered left={<BackButton />} center={<span className={styles.titleText}>신고</span>} />
+      <Header bordered left={<BackButton />} center="신고" />
 
       <main className={styles.content}>
         <h1 className={styles.title}>어떤 점이 문제였나요?</h1>

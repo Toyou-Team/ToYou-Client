@@ -9,11 +9,6 @@ export const pageWrapper = style({
   minHeight: '100dvh',
 });
 
-export const titleText = style({
-  ...vars.fontStyles.title,
-  color: vars.color.neutral_950,
-});
-
 export const saveButton = style({
   ...vars.fontStyles.subtitle,
   color: vars.color.neutral_900,
