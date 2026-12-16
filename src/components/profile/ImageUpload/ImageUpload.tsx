@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from 'react';
 
 import { IcProfileImage, IcTrashCan } from '@/assets/icons';
 import { usePhotoPicker } from '@/common/hooks/usePhotoPicker';
-import { ImageActionSheet } from '../ImageActionSheet/ImageActionSheet';
+import { ImageActionSheet } from '@/components/common/ImageActionSheet/ImageActionSheet';
 
 import * as styles from './imageUpload.css';
 

@@ -9,7 +9,7 @@ import { useSignupDraft } from '@/common/hooks/useSignupDraft';
 import Button from '@/components/common/Button/Button';
 import { getNicknameError, NICKNAME_LENGTH_ERROR, NICKNAME_MAX_LENGTH } from '@/utils/nickname';
 import { sliceChars } from '@/utils/text';
-import TextField from '../textField/TextField';
+import TextField from '@/components/common/TextField/TextField';
 import * as styles from './nicknameForm.css';
 
 function NicknameForm() {

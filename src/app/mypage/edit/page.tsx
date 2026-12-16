@@ -10,8 +10,8 @@ import { useNicknameCheck } from '@/common/hooks/useNicknameCheck';
 import { Header } from '@/components/common/Header/Header';
 import { BackButton } from '@/components/common/BackButton/BackButton';
 import { NavBar } from '@/components/common/NavBar/NavBar';
-import TextField from '@/components/signup/nickname/textField/TextField';
-import { ImageUpload } from '@/components/signup/profile-image/ImageUpload/ImageUpload';
+import TextField from '@/components/common/TextField/TextField';
+import { ImageUpload } from '@/components/profile/ImageUpload/ImageUpload';
 import {
   GENDER_LABEL,
   useDeleteProfileImageMutation,
