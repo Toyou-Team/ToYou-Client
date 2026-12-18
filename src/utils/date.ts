@@ -1,15 +1,18 @@
 const pad = (value: number) => String(value).padStart(2, '0');
 
+// 오후 09:33 (padHour 가 false 면 오후 9:33)
+const formatClock = (date: Date, padHour = true) => {
+  const hours = date.getHours();
+  const hour = hours % 12 || 12;
+
+  return `${hours < 12 ? '오전' : '오후'} ${padHour ? pad(hour) : hour}:${pad(date.getMinutes())}`;
+};
+
 const isSameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
 // 오후 09:33
-export const formatTime = (isoString: string) => {
-  const date = new Date(isoString);
-  const hours = date.getHours();
-
-  return `${hours < 12 ? '오전' : '오후'} ${pad(hours % 12 || 12)}:${pad(date.getMinutes())}`;
-};
+export const formatTime = (isoString: string) => formatClock(new Date(isoString));
 
 // 26.09.03
 export const formatDotDate = (date: Date) =>
@@ -31,9 +34,8 @@ const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 // 2026년 10월 11일 (일) 오후 7:25
 export const formatDateTime = (isoString: string) => {
   const date = new Date(isoString);
-  const hours = date.getHours();
 
-  return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${WEEKDAYS[date.getDay()]}) ${hours < 12 ? '오전' : '오후'} ${hours % 12 || 12}:${pad(date.getMinutes())}`;
+  return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${WEEKDAYS[date.getDay()]}) ${formatClock(date, false)}`;
 };
 
 // 오늘이면 시각, 어제면 '어제', 그 이전이면 9월 4일
@@ -70,3 +72,7 @@ export const formatNextDeliveryHour = () => {
 
   return next ? `${next}시` : `내일 ${DELIVERY_HOURS[0]}시`;
 };
+
+// 23:39:12
+export const formatCountdown = (seconds: number) =>
+  [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map(pad).join(':');

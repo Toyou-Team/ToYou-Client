@@ -14,6 +14,7 @@ import { BottomSheet } from '@/components/common/BottomSheet/BottomSheet';
 import Button from '@/components/common/Button/Button';
 import { buttonStyle } from '@/components/common/Button/button.css';
 import { ChocoWeek } from '@/components/choco/ChocoWeek/ChocoWeek';
+import { formatCountdown } from '@/utils/date';
 
 import * as styles from './chocoSheet.css';
 
@@ -22,9 +23,6 @@ interface ChocoSheetProps {
   onClose: () => void;
 }
 
-const pad = (value: number) => String(value).padStart(2, '0');
-
-// 23:39:12
 function Countdown({ to, onEnd }: { to: string; onEnd: () => void }) {
   const [now, setNow] = useState(Date.now);
 
@@ -40,11 +38,7 @@ function Countdown({ to, onEnd }: { to: string; onEnd: () => void }) {
     if (isEnded) onEnd();
   }, [isEnded, onEnd]);
 
-  return (
-    <time className={styles.rowValue}>
-      {pad(Math.floor(seconds / 3600))}:{pad(Math.floor(seconds / 60) % 60)}:{pad(seconds % 60)}
-    </time>
-  );
+  return <time className={styles.rowValue}>{formatCountdown(seconds)}</time>;
 }
 
 export function ChocoSheet({ isOpen, onClose }: ChocoSheetProps) {
