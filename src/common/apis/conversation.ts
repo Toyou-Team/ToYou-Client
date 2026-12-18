@@ -76,7 +76,7 @@ const withCursor = (path: string, cursor: string | null) => {
 };
 
 export const CONVERSATIONS_QUERY_KEY = ['conversations'] as const;
-const conversationQueryKey = (conversationId: string) => [...CONVERSATIONS_QUERY_KEY, conversationId];
+export const conversationQueryKey = (conversationId: string) => [...CONVERSATIONS_QUERY_KEY, conversationId];
 
 // 편지함 목록 (최신순)
 export const getConversations = async (cursor: string | null) => {

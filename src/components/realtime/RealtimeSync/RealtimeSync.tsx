@@ -7,7 +7,7 @@ import { io } from 'socket.io-client';
 
 import { hasErrorCode } from '@/common/apis/client';
 import { AUTH_ERROR_CODE, CONVERSATION_NOT_FOUND } from '@/common/apis/constants/error-code';
-import { CONVERSATIONS_QUERY_KEY, removeConversationFromCache } from '@/common/apis/conversation';
+import { CONVERSATIONS_QUERY_KEY, conversationQueryKey, removeConversationFromCache } from '@/common/apis/conversation';
 import { CURRENT_DELIVERY_ROUND_QUERY_KEY } from '@/common/apis/delivery';
 import { API_BASE_URL } from '@/common/apis/oAuth';
 import { reissueToken } from '@/common/apis/refresh';
@@ -22,12 +22,11 @@ const refetchLatestPages = (queryClient: QueryClient, filters: QueryFilters) => 
 
   queryClient.setQueriesData<InfiniteData<unknown, unknown>>(
     activeFilters,
-    (data) => data && { pages: data.pages.slice(0, 1), pageParams: data.pageParams.slice(0, 1) },
+    (data: InfiniteData<unknown, unknown> | undefined) =>
+      data && { pages: data.pages.slice(0, 1), pageParams: data.pageParams.slice(0, 1) },
   );
   return queryClient.refetchQueries(activeFilters);
 };
-
-const conversationQueryKey = (conversationId: string) => [...CONVERSATIONS_QUERY_KEY, conversationId];
 
 export function RealtimeSync() {
   const queryClient = useQueryClient();
