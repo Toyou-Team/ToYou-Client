@@ -10,8 +10,8 @@ import { useNicknameCheck } from '@/common/hooks/useNicknameCheck';
 import { Header } from '@/components/common/Header/Header';
 import { BackButton } from '@/components/common/BackButton/BackButton';
 import { NavBar } from '@/components/common/NavBar/NavBar';
-import TextField from '@/components/signup/nickname/textField/TextField';
-import { ImageUpload } from '@/components/signup/profile-image/ImageUpload/ImageUpload';
+import TextField from '@/components/common/TextField/TextField';
+import { ImageUpload } from '@/components/profile/ImageUpload/ImageUpload';
 import {
   GENDER_LABEL,
   useDeleteProfileImageMutation,
@@ -36,8 +36,8 @@ export default function MyPageEditPage() {
   const { mutate: deleteProfileImage } = useDeleteProfileImageMutation();
 
   // 사용자가 바꾸기 전까지는 프로필 값을 그대로 보여준다
-  const [nicknameInput, setNickname] = useState<string | null>(null);
-  const [imageInput, setProfileImageUrl] = useState<string | null | undefined>(undefined);
+  const [nicknameInput, setNicknameInput] = useState<string | null>(null);
+  const [imageInput, setImageInput] = useState<string | null | undefined>(undefined);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const nickname = nicknameInput ?? profile?.nickname ?? '';
@@ -54,7 +54,7 @@ export default function MyPageEditPage() {
   const isError = (nickname !== '' && !isValidNickname) || isFull;
 
   const handleNicknameChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setNickname(sliceChars(e.target.value, NICKNAME_MAX_LENGTH));
+    setNicknameInput(sliceChars(e.target.value, NICKNAME_MAX_LENGTH));
     setServerError(null);
   };
 
@@ -79,7 +79,7 @@ export default function MyPageEditPage() {
 
   // 실패하면 기존 사진으로 되돌리고 안내한다. 제재는 공통 안내 시트가 띄워진다
   const handleImageError = (error: Error) => {
-    setProfileImageUrl(undefined);
+    setImageInput(undefined);
     if (isSuspended(error)) return;
 
     openAlert({ title: '사진을 변경하지 못했어요', description: error.message });
@@ -87,14 +87,14 @@ export default function MyPageEditPage() {
 
   const handleSelectFile = (file: File) => {
     uploadProfileImage(file, {
-      onSuccess: (updated) => setProfileImageUrl(updated.profileImage?.url ?? null),
+      onSuccess: (updated) => setImageInput(updated.profileImage?.url ?? null),
       onError: handleImageError,
     });
   };
 
   const handleRemoveImage = () => {
     deleteProfileImage(undefined, {
-      onSuccess: (updated) => setProfileImageUrl(updated.profileImage?.url ?? null),
+      onSuccess: (updated) => setImageInput(updated.profileImage?.url ?? null),
       onError: handleImageError,
     });
   };
@@ -105,7 +105,7 @@ export default function MyPageEditPage() {
     <div className={styles.pageWrapper}>
       <Header
         left={<BackButton />}
-        center={<span className={styles.titleText}>프로필 수정</span>}
+        center="프로필 수정"
         right={
           <button
             type="button"
@@ -122,7 +122,7 @@ export default function MyPageEditPage() {
       <main className={styles.content}>
         <ImageUpload
           value={profileImageUrl}
-          onChange={setProfileImageUrl}
+          onChange={setImageInput}
           onSelectFile={handleSelectFile}
           onRemove={handleRemoveImage}
           size={14.8}

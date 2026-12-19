@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 
 import Button from '@/components/common/Button/Button';
 import { IcCheckCircleNeutral900, IcChevronLeft, IcSearch, IcSpotify } from '@/assets/icons';
 import { useDebouncedValue } from '@/common/hooks/useDebouncedValue';
+import { useInfiniteScroll } from '@/common/hooks/useInfiniteScroll';
 import {
   SEARCH_QUERY_MAX_LENGTH,
   useSpotifyRecommendationsQuery,
@@ -28,7 +29,6 @@ export function MusicPicker({ initialTrack, onClose, onConfirm }: MusicPickerPro
   const debouncedQuery = useDebouncedValue(query, 350);
 
   const listRef = useRef<HTMLUListElement>(null);
-  const sentinelRef = useRef<HTMLLIElement>(null);
 
   const recommendations = useSpotifyRecommendationsQuery();
   const {
@@ -48,28 +48,14 @@ export function MusicPicker({ initialTrack, onClose, onConfirm }: MusicPickerPro
     setQuery(e.target.value);
   };
 
-  const latestRef = useRef({ fetchNextPage, isFetchingNextPage });
-  useEffect(() => {
-    latestRef.current = { fetchNextPage, isFetchingNextPage };
-  }, [fetchNextPage, isFetchingNextPage]);
-
   // 스크롤이 목록 하단 근처(sentinel)에 닿으면 다음 10개를 불러온다.
-  useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel || !hasNextPage) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !latestRef.current.isFetchingNextPage) {
-          latestRef.current.fetchNextPage();
-        }
-      },
-      { root: listRef.current, rootMargin: '160px' },
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [hasNextPage]);
+  const sentinelRef = useInfiniteScroll<HTMLLIElement>(
+    () => {
+      if (!isFetchingNextPage) fetchNextPage();
+    },
+    hasNextPage,
+    listRef,
+  );
 
   const handleConfirm = () => {
     if (!selectedTrack) return;
@@ -81,7 +67,7 @@ export function MusicPicker({ initialTrack, onClose, onConfirm }: MusicPickerPro
       <Header
         bordered
         left={<IconButton icon={<IcChevronLeft />} label="뒤로가기" onClick={onClose} />}
-        center={<span className={styles.titleText}>음악 선택</span>}
+        center="음악 선택"
       />
 
       <div className={styles.searchFieldWrapper}>

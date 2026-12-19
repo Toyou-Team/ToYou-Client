@@ -50,6 +50,7 @@ export const centerElement = style({
   display: 'flex',
   alignItems: 'center',
   margin: '0 auto',
+  ...vars.fontStyles.title,
 });
 
 export const rightElement = style({

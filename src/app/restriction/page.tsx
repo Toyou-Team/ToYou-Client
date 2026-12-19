@@ -17,7 +17,7 @@ export default function RestrictionPage() {
 
   return (
     <div className={styles.pageWrapper}>
-      <Header bordered center={<span className={styles.headerTitle}>이용 제한 안내</span>} />
+      <Header bordered center="이용 제한 안내" />
 
       <main className={styles.content}>
         <h1 className={styles.title}>

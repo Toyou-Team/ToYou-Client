@@ -6,11 +6,6 @@ export const pageWrapper = style({
   minHeight: '100dvh',
 });
 
-export const titleText = style({
-  ...vars.fontStyles.title,
-  color: vars.color.neutral_950,
-});
-
 export const content = style({
   width: '100%',
   padding: '0 2.4rem 4rem',

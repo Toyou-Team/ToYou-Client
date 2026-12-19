@@ -10,11 +10,6 @@ export const pageWrapper = style({
   width: '100%',
 });
 
-export const titleText = style({
-  ...vars.fontStyles.title,
-  color: vars.color.neutral_950,
-});
-
 export const dayText = style({
   padding: '1.2rem 2.4rem',
   borderBottom: `1px solid ${vars.color.neutral_300}`,

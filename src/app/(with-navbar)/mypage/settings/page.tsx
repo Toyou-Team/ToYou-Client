@@ -8,7 +8,7 @@ import { usePushSettings } from '@/common/hooks/usePushSettings';
 import { BackButton } from '@/components/common/BackButton/BackButton';
 import { Header } from '@/components/common/Header/Header';
 import { Toggle } from '@/components/common/Toggle/Toggle';
-import { PolicySheet } from '@/components/signup/terms/PolicySheet/PolicySheet';
+import { PolicySheet } from '@/components/policy/PolicySheet/PolicySheet';
 import { AGREE_DATA } from '@/constants';
 
 import * as styles from './settings.css';
@@ -24,7 +24,7 @@ export default function SettingsPage() {
 
   return (
     <div className={styles.pageWrapper}>
-      <Header bordered left={<BackButton />} center={<span className={styles.headerTitle}>설정</span>} />
+      <Header bordered left={<BackButton />} center="설정" />
 
       <main className={styles.content}>
         <section className={styles.section}>

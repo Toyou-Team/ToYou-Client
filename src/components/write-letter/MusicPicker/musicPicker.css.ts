@@ -15,11 +15,6 @@ export const overlay = style({
   backgroundColor: vars.color.neutral_50,
 });
 
-export const titleText = style({
-  ...vars.fontStyles.title,
-  color: vars.color.neutral_950,
-});
-
 export const searchFieldWrapper = style({
   display: 'flex',
   alignItems: 'center',

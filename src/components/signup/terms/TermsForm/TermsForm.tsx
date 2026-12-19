@@ -14,7 +14,7 @@ import { AGREE_DATA, PRIVACY_VERSION, TERMS_VERSION } from '@/constants';
 
 import { AllAgreeCheckboxField } from '../AllAgreeCheckboxField/AllAgreeCheckboxField';
 import { TermCheckboxField } from '../TermCheckboxField/TermCheckboxField';
-import { PolicySheet } from '../PolicySheet/PolicySheet';
+import { PolicySheet } from '@/components/policy/PolicySheet/PolicySheet';
 
 import * as styles from './termsForm.css';
 

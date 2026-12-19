@@ -1,7 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
-export function useInfiniteScroll(onLoadMore: () => void, enabled: boolean) {
-  const targetRef = useRef<HTMLDivElement>(null);
+// rootRef 를 넘기면 화면이 아닌 그 목록 안에서 스크롤할 때를 감지
+export function useInfiniteScroll<T extends Element = HTMLDivElement>(
+  onLoadMore: () => void,
+  enabled: boolean,
+  rootRef?: RefObject<Element | null>,
+) {
+  const targetRef = useRef<T>(null);
   const onLoadMoreRef = useRef(onLoadMore);
 
   useEffect(() => {
@@ -16,12 +21,12 @@ export function useInfiniteScroll(onLoadMore: () => void, enabled: boolean) {
       ([entry]) => {
         if (entry.isIntersecting) onLoadMoreRef.current();
       },
-      { rootMargin: '160px' },
+      { root: rootRef?.current, rootMargin: '160px' },
     );
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, [enabled]);
+  }, [enabled, rootRef]);
 
   return targetRef;
 }

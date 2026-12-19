@@ -30,20 +30,14 @@ const consentChangeMessage = (before: PushConsents, after: UpdatedPushConsents) 
   const marketingChanged = before.marketingPush.agreed !== after.marketingPush.agreed;
   const nightChanged = before.nightPush.agreed !== after.nightPush.agreed;
 
-  if (marketingChanged && after.marketingPush.agreed) {
-    const scope = nightChanged ? '광고성·야간 광고성 정보' : '광고성 정보';
-    return `to you ${scope} 수신에 동의했어요. (${date})`;
-  }
+  const toMessage = (scope: string, agreed: boolean) =>
+    agreed ? `to you ${scope} 수신에 동의했어요. (${date})` : `to you ${scope} 수신 동의를 철회했어요. (${date})`;
+
   // 광고성을 끄면 서버가 야간도 함께 끈다
   if (marketingChanged) {
-    const scope = nightChanged ? '광고성·야간 광고성 정보' : '광고성 정보';
-    return `to you ${scope} 수신 동의를 철회했어요. (${date})`;
+    return toMessage(nightChanged ? '광고성·야간 광고성 정보' : '광고성 정보', after.marketingPush.agreed);
   }
-  if (nightChanged) {
-    return after.nightPush.agreed
-      ? `to you 야간 광고성 정보 수신에 동의했어요. (${date})`
-      : `to you 야간 광고성 정보 수신 동의를 철회했어요. (${date})`;
-  }
+  if (nightChanged) return toMessage('야간 광고성 정보', after.nightPush.agreed);
   return null;
 };
 

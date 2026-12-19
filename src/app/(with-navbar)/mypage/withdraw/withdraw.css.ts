@@ -11,11 +11,6 @@ export const pageWrapper = style({
   backgroundColor: vars.color.neutral_50,
 });
 
-export const headerTitle = style({
-  ...vars.fontStyles.title,
-  color: vars.color.neutral_950,
-});
-
 export const content = style({
   display: 'flex',
   flexDirection: 'column',
