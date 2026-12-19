@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
 
 import { vars } from '@/styles/theme.css';
@@ -30,6 +30,13 @@ export const closeButton = style({
   background: 'none',
 
   cursor: 'pointer',
+});
+
+// 어두운 배경사진 위에서는 흰 아이콘
+export const closeButtonOnDark = style({});
+
+globalStyle(`${closeButtonOnDark} svg [stroke]`, {
+  stroke: vars.color.neutral_50,
 });
 
 export const letter = style({
@@ -123,7 +130,8 @@ export const attachmentButton = recipe({
     border: `1px solid ${vars.color.neutral_300}`,
     borderRadius: '0.8rem',
 
-    ...vars.fontStyles.caption,
+    ...vars.fontStyles.body,
+    fontWeight: vars.fontStyles.title.fontWeight,
     color: vars.color.neutral_900,
 
     cursor: 'pointer',
