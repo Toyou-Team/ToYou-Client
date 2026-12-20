@@ -31,13 +31,16 @@ export default function MyPageEditPage() {
   const openAlert = useAlertModal();
 
   const { data: profile } = useProfileQuery();
-  const { mutate: updateProfile, isPending: isSaving } = useUpdateProfileMutation();
-  const { mutate: uploadProfileImage } = useUploadProfileImageMutation();
-  const { mutate: deleteProfileImage } = useDeleteProfileImageMutation();
+  const { mutate: updateProfile, isPending: isUpdating } = useUpdateProfileMutation();
+  const { mutate: uploadProfileImage, isPending: isUploading } = useUploadProfileImageMutation();
+  const { mutate: deleteProfileImage, isPending: isDeleting } = useDeleteProfileImageMutation();
+  const isSaving = isUpdating || isUploading || isDeleting;
 
   // 사용자가 바꾸기 전까지는 프로필 값을 그대로 보여준다
   const [nicknameInput, setNicknameInput] = useState<string | null>(null);
   const [imageInput, setImageInput] = useState<string | null | undefined>(undefined);
+  // 저장을 눌러야 반영
+  const [imageFile, setImageFile] = useState<File | null | undefined>(undefined);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const nickname = nicknameInput ?? profile?.nickname ?? '';
@@ -58,9 +61,16 @@ export default function MyPageEditPage() {
     setServerError(null);
   };
 
-  const handleSave = () => {
-    if (!isValidNickname) return;
+  // 실패하면 기존 사진으로 되돌리고 안내
+  const handleImageError = (error: Error) => {
+    setImageInput(undefined);
+    setImageFile(undefined);
+    if (isSuspended(error)) return;
 
+    openAlert({ title: '사진을 변경하지 못했어요', description: error.message });
+  };
+
+  const saveNickname = () => {
     if (!isChanged) {
       router.back();
       return;
@@ -77,26 +87,25 @@ export default function MyPageEditPage() {
     );
   };
 
-  // 실패하면 기존 사진으로 되돌리고 안내한다. 제재는 공통 안내 시트가 띄워진다
-  const handleImageError = (error: Error) => {
-    setImageInput(undefined);
-    if (isSuspended(error)) return;
+  // 변경사항 반영 후 마이페이지 닫기 / 사진 저장에 실패하면 닫지 않고 안내
+  const handleSave = () => {
+    if (!isValidNickname) return;
 
-    openAlert({ title: '사진을 변경하지 못했어요', description: error.message });
-  };
+    if (imageFile === undefined) {
+      saveNickname();
+      return;
+    }
 
-  const handleSelectFile = (file: File) => {
-    uploadProfileImage(file, {
-      onSuccess: (updated) => setImageInput(updated.profileImage?.url ?? null),
+    const options = {
+      onSuccess: () => {
+        setImageFile(undefined);
+        saveNickname();
+      },
       onError: handleImageError,
-    });
-  };
+    };
 
-  const handleRemoveImage = () => {
-    deleteProfileImage(undefined, {
-      onSuccess: (updated) => setImageInput(updated.profileImage?.url ?? null),
-      onError: handleImageError,
-    });
+    if (imageFile) uploadProfileImage(imageFile, options);
+    else deleteProfileImage(undefined, options);
   };
 
   if (!profile) return null;
@@ -123,8 +132,8 @@ export default function MyPageEditPage() {
         <ImageUpload
           value={profileImageUrl}
           onChange={setImageInput}
-          onSelectFile={handleSelectFile}
-          onRemove={handleRemoveImage}
+          onSelectFile={setImageFile}
+          onRemove={() => setImageFile(null)}
           size={14.8}
           topSpacing={3.6}
         />

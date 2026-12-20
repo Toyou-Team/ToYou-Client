@@ -6,8 +6,8 @@ export const wrapper = style({
   position: 'relative',
   flexShrink: 0,
 
-  width: '4.2rem',
-  height: '2.4rem',
+  width: '4.4rem',
+  height: '2.6rem',
 });
 
 export const input = style({
@@ -32,7 +32,7 @@ export const track = style({
 
   width: '100%',
   height: '100%',
-  borderRadius: '1.2rem',
+  borderRadius: '1.3rem',
 
   backgroundColor: vars.color.neutral_300,
   transition: 'background-color 0.2s',
@@ -44,8 +44,8 @@ export const track = style({
     top: '0.2rem',
     left: '0.2rem',
 
-    width: '2rem',
-    height: '2rem',
+    width: '2.2rem',
+    height: '2.2rem',
     borderRadius: '50%',
 
     backgroundColor: vars.color.neutral_50,
