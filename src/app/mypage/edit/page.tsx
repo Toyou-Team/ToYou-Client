@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { hasErrorCode } from '@/common/apis/client';
 import { ACCOUNT_SUSPENDED } from '@/common/apis/constants/error-code';
 import { useAlertModal } from '@/common/hooks/useAlertModal';
+import { useConfirmModal } from '@/common/hooks/useConfirmModal';
 import { useNicknameCheck } from '@/common/hooks/useNicknameCheck';
 import { Header } from '@/components/common/Header/Header';
 import { BackButton } from '@/components/common/BackButton/BackButton';
@@ -29,6 +30,7 @@ const isSuspended = (error: Error) => hasErrorCode(error, ACCOUNT_SUSPENDED);
 export default function MyPageEditPage() {
   const router = useRouter();
   const openAlert = useAlertModal();
+  const openConfirm = useConfirmModal();
 
   const { data: profile } = useProfileQuery();
   const { mutate: updateProfile, isPending: isUpdating } = useUpdateProfileMutation();
@@ -108,12 +110,28 @@ export default function MyPageEditPage() {
     else deleteProfileImage(undefined, options);
   };
 
+  // 바꾼 닉네임이나 사진이 있으면 정말 나갈지 묻는다
+  const handleBack = () => {
+    if (!isChanged && imageFile === undefined) {
+      router.back();
+      return;
+    }
+
+    openConfirm({
+      title: '프로필 수정을 그만둘까요?',
+      description: '변경한 내용은 저장되지 않아요.',
+      cancelText: '계속 수정',
+      confirmText: '나가기',
+      onConfirm: () => router.back(),
+    });
+  };
+
   if (!profile) return null;
 
   return (
     <div className={styles.pageWrapper}>
       <Header
-        left={<BackButton />}
+        left={<BackButton onClick={handleBack} />}
         center="프로필 수정"
         right={
           <button
