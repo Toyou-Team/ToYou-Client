@@ -86,7 +86,7 @@ export const song = style({
   padding: '1rem 1.6rem',
 
   borderRadius: '1.2rem',
-  backgroundColor: 'rgba(238, 238, 238, 0.6)',
+  backgroundColor: 'rgba(238, 238, 238, 0.3)',
 });
 
 export const albumImage = style({

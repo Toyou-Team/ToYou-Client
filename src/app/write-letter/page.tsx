@@ -1,6 +1,7 @@
 'use client';
 
 import { use, useEffect, useRef, useState } from 'react';
+import clsx from 'clsx';
 
 import { trackEvent } from '@/common/analytics/gtm';
 import Button from '@/components/common/Button/Button';
@@ -77,9 +78,25 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
     router.back();
   }, [isRestricted, router]);
 
-  const handleClose = () => {
+  const leave = () => {
     discardUploadedImage();
     router.back();
+  };
+
+  // 작성중인 편지 존재 시 모달창으로 확인
+  const handleClose = () => {
+    if (!message.trim() && !backgroundImage && !selectedTrack) {
+      leave();
+      return;
+    }
+
+    openConfirm({
+      title: '편지 쓰기를 그만둘까요?',
+      description: '작성 중인 내용은 저장되지 않아요.',
+      cancelText: '계속 쓰기',
+      confirmText: '나가기',
+      onConfirm: leave,
+    });
   };
 
   // 한글 조합 중에 글자를 자르면 앞 글자가 지워져서, 조합이 끝난 뒤에 자른다
@@ -251,7 +268,12 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
           : undefined
       }
     >
-      <button type="button" className={styles.closeButton} aria-label="편지 쓰기 닫기" onClick={handleClose}>
+      <button
+        type="button"
+        className={clsx(styles.closeButton, backgroundImage && isDarkImage && styles.closeButtonOnDark)}
+        aria-label="편지 쓰기 닫기"
+        onClick={handleClose}
+      >
         <IcClose />
       </button>
 
