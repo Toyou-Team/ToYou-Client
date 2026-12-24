@@ -91,6 +91,7 @@ export const message = style({
   border: 0,
   outline: 0,
   resize: 'none',
+  scrollbarWidth: 'none',
 
   backgroundColor: 'transparent',
   color: vars.color.neutral_900,
