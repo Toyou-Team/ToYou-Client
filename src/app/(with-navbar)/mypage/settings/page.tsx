@@ -14,7 +14,7 @@ import { AGREE_DATA } from '@/constants';
 import * as styles from './settings.css';
 
 // TODO: 앱에서 실제 버전을 받을 수 있게 되면 교체
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 
 export default function SettingsPage() {
   const push = usePushSettings();
