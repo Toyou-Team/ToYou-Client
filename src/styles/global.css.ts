@@ -128,6 +128,14 @@ globalStyle('button', {
   justifyContent: 'center',
 });
 
+globalStyle('button, label', {
+  cursor: 'pointer',
+});
+
+globalStyle('button:disabled', {
+  cursor: 'default',
+});
+
 globalStyle('button, select', {
   fontFamily: 'inherit',
   fontSize: 'inherit',

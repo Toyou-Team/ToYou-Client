@@ -116,7 +116,7 @@ export default function MyPage() {
 
         <div className={styles.accountGroup}>
           <h2 className={styles.sectionTitle}>계정</h2>
-          <span className={styles.settingItem} onClick={handleLogout}>
+          <span className={styles.logout} onClick={handleLogout}>
             로그아웃
           </span>
         </div>
