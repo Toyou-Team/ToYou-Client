@@ -8,6 +8,7 @@ import { IcMore } from '@/assets/icons';
 import { useConversationQuery, useReadMessageMutation } from '@/common/apis/conversation';
 import { usePrefetchWritingPrompt } from '@/common/apis/letter';
 import { useBlockConversation } from '@/common/hooks/useBlockConversation';
+import { useDragScroll } from '@/common/hooks/useDragScroll';
 import { BackButton } from '@/components/common/BackButton/BackButton';
 import { ActionSheet } from '@/components/common/ActionSheet/ActionSheet';
 import Button from '@/components/common/Button/Button';
@@ -33,6 +34,7 @@ export default function ConversationLetterPage() {
   const [isReportBlockSheetOpen, setIsReportBlockSheetOpen] = useState(false);
   const openBlockConfirm = useBlockConversation(conversationId);
   const trackRef = useRef<HTMLDivElement>(null);
+  const dragHandlers = useDragScroll(styles.slide);
   const hasPositionedRef = useRef(false);
   const readIdsRef = useRef(new Set<string>());
 
@@ -123,7 +125,7 @@ export default function ConversationLetterPage() {
         }
       />
 
-      <div ref={trackRef} className={styles.track} onScroll={handleScroll}>
+      <div ref={trackRef} className={styles.track} onScroll={handleScroll} {...dragHandlers}>
         <div className={clsx(styles.slides, hasNextLetter && styles.peekNext)}>
           {items.map((message, index) => (
             <section
