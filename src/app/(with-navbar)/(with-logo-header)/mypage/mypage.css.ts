@@ -81,6 +81,8 @@ export const settingItem = style({
   color: vars.color.neutral_950,
 });
 
+export const logout = style([settingItem, { cursor: 'pointer' }]);
+
 export const row = style({
   display: 'flex',
   alignItems: 'center',
