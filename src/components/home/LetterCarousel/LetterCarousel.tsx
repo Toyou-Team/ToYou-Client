@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 
 import type { Delivery } from '@/common/apis/delivery';
+import { useDragScroll } from '@/common/hooks/useDragScroll';
 import { LetterCard } from '@/components/common/LetterCard/LetterCard';
 import { formatExpiresIn } from '@/utils/date';
 
@@ -39,6 +40,7 @@ export function LetterCarousel({ deliveries, onSelect }: LetterCarouselProps) {
     ),
   );
   const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const dragHandlers = useDragScroll(styles.slide);
 
   // 돌아온 위치로 애니메이션 없이 바로 이동
   useEffect(() => {
@@ -78,7 +80,7 @@ export function LetterCarousel({ deliveries, onSelect }: LetterCarouselProps) {
 
   return (
     <div className={styles.carousel}>
-      <ul ref={trackRef} className={styles.track} onScroll={handleScroll}>
+      <ul ref={trackRef} className={styles.track} onScroll={handleScroll} {...dragHandlers}>
         {deliveries.map((delivery) => (
           <li key={delivery.id} className={styles.slide}>
             <div
