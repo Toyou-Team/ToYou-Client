@@ -18,7 +18,7 @@ export function DeliverySection() {
   const openConfirm = useConfirmModal();
   const openShortageModal = useChocoShortageModal();
   const { data: round, isPending, isError, isFetching, refetch } = useCurrentDeliveryRoundQuery();
-  const { mutate: receiveExtra, isPending: isReceivingExtra } = useExtraDeliveryRoundMutation();
+  const { mutate: receiveExtra, isPending: isReceivingExtra, data: extraRound } = useExtraDeliveryRoundMutation();
 
   if (isPending) {
     return (
@@ -70,7 +70,11 @@ export function DeliverySection() {
     <>
       {deliveries.length > 0 ? (
         <div className={styles.carouselWrapper}>
-          <LetterCarousel deliveries={deliveries} onSelect={({ id }) => router.push(`/letter/${id}`)} />
+          <LetterCarousel
+            deliveries={deliveries}
+            newLetterId={extraRound?.deliveries[0]?.id}
+            onSelect={({ id }) => router.push(`/letter/${id}`)}
+          />
         </div>
       ) : (
         <div className={styles.statusWrapper}>

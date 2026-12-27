@@ -13,6 +13,8 @@ import * as styles from './letterCarousel.css';
 
 interface LetterCarouselProps {
   deliveries: Delivery[];
+  // 더받기로 받은 첫 편지
+  newLetterId?: string;
   onSelect?: (delivery: Delivery) => void;
 }
 
@@ -31,7 +33,7 @@ const scrollTrackToIndex = (track: HTMLUListElement | null, index: number, behav
   track.scrollTo({ left: Math.min(Math.max(centeredLeft, 0), maxScrollLeft), behavior });
 };
 
-export function LetterCarousel({ deliveries, onSelect }: LetterCarouselProps) {
+export function LetterCarousel({ deliveries, newLetterId, onSelect }: LetterCarouselProps) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [initialIndex] = useState(() =>
     Math.max(
@@ -46,6 +48,11 @@ export function LetterCarousel({ deliveries, onSelect }: LetterCarouselProps) {
   useEffect(() => {
     scrollTrackToIndex(trackRef.current, initialIndex, 'instant');
   }, [initialIndex]);
+
+  // 더받기 한 편지는 맨 앞에 추가
+  useEffect(() => {
+    if (newLetterId) scrollTrackToIndex(trackRef.current, 0, 'smooth');
+  }, [newLetterId]);
 
   const handleSelect = (delivery: Delivery) => {
     sessionStorage.setItem(LAST_SELECTED_KEY, delivery.id);
