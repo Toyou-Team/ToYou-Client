@@ -31,7 +31,7 @@ globalStyle('body', {
   overscrollBehavior: 'none',
   lineHeight: 1,
   touchAction: 'manipulation',
-  fontFamily: 'var(--font-montserrat), var(--font-pretendard), sans-serif',
+  fontFamily: 'var(--font-montserrat), var(--font-pretendard-rare), var(--font-pretendard), sans-serif',
   WebkitFontSmoothing: 'antialiased',
   MozOsxFontSmoothing: 'grayscale',
 });
@@ -126,6 +126,14 @@ globalStyle('button', {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+});
+
+globalStyle('button, label', {
+  cursor: 'pointer',
+});
+
+globalStyle('button:disabled', {
+  cursor: 'default',
 });
 
 globalStyle('button, select', {

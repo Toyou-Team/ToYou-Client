@@ -64,7 +64,7 @@ export const itemContent = recipe({
     height: '8.6rem',
 
     display: 'flex',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     gap: '1.6rem',
 
     padding: '1rem',

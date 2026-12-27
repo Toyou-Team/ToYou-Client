@@ -53,7 +53,7 @@ export const toast = style({
   backgroundColor: `color-mix(in srgb, ${vars.color.neutral_950} 90%, transparent)`,
 
   ...vars.fontStyles.body,
-  fontFamily: 'var(--font-montserrat), var(--font-pretendard), sans-serif',
+  fontFamily: 'var(--font-montserrat), var(--font-pretendard-rare), var(--font-pretendard), sans-serif',
   color: vars.color.neutral_50,
   whiteSpace: 'nowrap',
 

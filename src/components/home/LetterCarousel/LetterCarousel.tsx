@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 
 import type { Delivery } from '@/common/apis/delivery';
+import { useDragScroll } from '@/common/hooks/useDragScroll';
 import { LetterCard } from '@/components/common/LetterCard/LetterCard';
 import { formatExpiresIn } from '@/utils/date';
 
@@ -12,6 +13,8 @@ import * as styles from './letterCarousel.css';
 
 interface LetterCarouselProps {
   deliveries: Delivery[];
+  // 더받기로 받은 첫 편지
+  newLetterId?: string;
   onSelect?: (delivery: Delivery) => void;
 }
 
@@ -30,7 +33,7 @@ const scrollTrackToIndex = (track: HTMLUListElement | null, index: number, behav
   track.scrollTo({ left: Math.min(Math.max(centeredLeft, 0), maxScrollLeft), behavior });
 };
 
-export function LetterCarousel({ deliveries, onSelect }: LetterCarouselProps) {
+export function LetterCarousel({ deliveries, newLetterId, onSelect }: LetterCarouselProps) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [initialIndex] = useState(() =>
     Math.max(
@@ -39,11 +42,17 @@ export function LetterCarousel({ deliveries, onSelect }: LetterCarouselProps) {
     ),
   );
   const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const dragHandlers = useDragScroll(styles.slide);
 
   // 돌아온 위치로 애니메이션 없이 바로 이동
   useEffect(() => {
     scrollTrackToIndex(trackRef.current, initialIndex, 'instant');
   }, [initialIndex]);
+
+  // 더받기 한 편지는 맨 앞에 추가
+  useEffect(() => {
+    if (newLetterId) scrollTrackToIndex(trackRef.current, 0, 'smooth');
+  }, [newLetterId]);
 
   const handleSelect = (delivery: Delivery) => {
     sessionStorage.setItem(LAST_SELECTED_KEY, delivery.id);
@@ -78,7 +87,7 @@ export function LetterCarousel({ deliveries, onSelect }: LetterCarouselProps) {
 
   return (
     <div className={styles.carousel}>
-      <ul ref={trackRef} className={styles.track} onScroll={handleScroll}>
+      <ul ref={trackRef} className={styles.track} onScroll={handleScroll} {...dragHandlers}>
         {deliveries.map((delivery) => (
           <li key={delivery.id} className={styles.slide}>
             <div

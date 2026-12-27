@@ -3,12 +3,13 @@ import localFont from 'next/font/local';
 import { GoogleTagManager } from '@next/third-parties/google';
 
 import '@/styles/global.css';
+import { pretendardRare } from '@/fonts/pretendardRare';
 import { themeClass } from '@/styles/theme.css';
 
 import Providers from './providers';
 
 const pretendard = localFont({
-  src: '../fonts/PretendardVariable.woff2',
+  src: '../fonts/PretendardVariable-common.woff2',
   weight: '45 920',
   display: 'swap',
   variable: '--font-pretendard',
@@ -17,7 +18,7 @@ const pretendard = localFont({
 // Montserrat : 영문
 // Pretendard : 한글, 숫자
 const montserrat = localFont({
-  src: '../fonts/Montserrat-VariableFont_wght.ttf',
+  src: '../fonts/Montserrat-latin.woff2',
   weight: '100 900',
   display: 'swap',
   variable: '--font-montserrat',
@@ -27,7 +28,7 @@ const montserrat = localFont({
 
 // 영문 토큰(en*)은 숫자까지 Montserrat
 const montserratWithNumber = localFont({
-  src: '../fonts/Montserrat-VariableFont_wght.ttf',
+  src: '../fonts/Montserrat-latin.woff2',
   weight: '100 900',
   display: 'swap',
   variable: '--font-montserrat-with-number',
@@ -59,7 +60,9 @@ export default function RootLayout({
   return (
     <html lang="ko">
       {process.env.NEXT_PUBLIC_GTM_ID && <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />}
-      <body className={`${pretendard.variable} ${montserrat.variable} ${montserratWithNumber.variable} ${themeClass}`}>
+      <body
+        className={`${pretendard.variable} ${pretendardRare.variable} ${montserrat.variable} ${montserratWithNumber.variable} ${themeClass}`}
+      >
         <Providers>{children}</Providers>
       </body>
     </html>
