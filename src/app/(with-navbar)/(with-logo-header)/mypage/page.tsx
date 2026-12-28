@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { useAccountStatusQuery, useLogoutMutation } from '@/common/apis/auth';
 import { GENDER_LABEL, useProfileQuery } from '@/common/apis/profile';
+import { usePushConsentsQuery } from '@/common/apis/pushConsent';
 import { useAlertModal } from '@/common/hooks/useAlertModal';
 import { useConfirmModal } from '@/common/hooks/useConfirmModal';
 import { IcChevronRight, IcProfileImage } from '@/assets/icons';
@@ -21,6 +22,9 @@ export default function MyPage() {
   // 정지 중에는 조회만 되고 수정은 403 이라 수정 진입을 막는다
   const { data: accountStatus } = useAccountStatusQuery();
   const canEdit = !accountStatus?.restricted;
+
+  // 설정 화면의 토글이 늦게 뜨지 않도록 미리 불러온다
+  usePushConsentsQuery();
 
   const handleLogout = () => {
     openConfirm({
