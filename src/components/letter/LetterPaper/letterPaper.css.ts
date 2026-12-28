@@ -7,7 +7,7 @@ export const paper = style({
   flexDirection: 'column',
 
   width: '100%',
-  maxHeight: '55rem',
+  maxHeight: '45rem',
   minHeight: 0,
   backgroundColor: vars.color.neutral_50,
 });
@@ -17,6 +17,7 @@ export const letter = style({
   flexDirection: 'column',
   gap: '1.6rem',
 
+  minHeight: 0,
   padding: '2rem 2.5rem',
 });
 
@@ -59,6 +60,8 @@ export const hiddenBody = style([
     WebkitBoxOrient: 'vertical',
     WebkitLineClamp: 6,
     overflow: 'hidden',
+    // 화면이 작으면 보이는 본문보다 흐린 부분이 먼저 줄어들도록
+    flexShrink: 999,
 
     filter: 'blur(3px)',
     maskImage: 'linear-gradient(to bottom, rgb(0 0 0 / 60%), transparent 90%)',

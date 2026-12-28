@@ -8,7 +8,7 @@ export const page = style({
   flexDirection: 'column',
 
   width: '100%',
-  minHeight: '100dvh',
+  height: '100dvh',
 
   backgroundColor: vars.color.neutral_100,
   backgroundSize: 'cover',
@@ -26,6 +26,7 @@ export const content = style({
   display: 'flex',
   flexDirection: 'column',
   flex: 1,
+  minHeight: 0,
 
   padding: '3.6rem 4.5rem 0',
 });
@@ -35,12 +36,10 @@ export const letterWrapper = style({
   flexDirection: 'column',
   justifyContent: 'center',
   flex: 1,
+  minHeight: 0,
 });
 
 export const bottomButtonWrapper = style({
-  position: 'sticky',
-  bottom: 0,
-
   marginInline: '-2.1rem',
   padding: `3.2rem 0 ${withSafeBottom('4rem')}`,
 });
