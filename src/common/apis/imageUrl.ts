@@ -16,6 +16,8 @@ const removeExpiredImages = () => {
   });
 };
 
+const isSameImage = (a: string, b: string) => a.split('?')[0] === b.split('?')[0];
+
 // 같은 사진은 만료 전까지 첫 임시 주소 유지
 export const keepImageUrl = <T extends ProfileImage>(id: string, image: T | null, preload = true): T | null => {
   if (!image) {
@@ -24,7 +26,7 @@ export const keepImageUrl = <T extends ProfileImage>(id: string, image: T | null
   }
 
   const kept = keptImages.get(id);
-  if (kept && kept.expiresAt > Date.now()) return { ...image, url: kept.url };
+  if (kept && kept.expiresAt > Date.now() && isSameImage(kept.url, image.url)) return { ...image, url: kept.url };
 
   removeExpiredImages();
   keptImages.set(id, {
@@ -36,5 +38,3 @@ export const keepImageUrl = <T extends ProfileImage>(id: string, image: T | null
 
   return image;
 };
-
-export const forgetImageUrl = (id: string) => keptImages.delete(id);

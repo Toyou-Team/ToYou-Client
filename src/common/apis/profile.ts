@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tansta
 import { resizeImageForUpload } from '@/utils/image';
 
 import { request } from './client';
-import { forgetImageUrl, keepImageUrl } from './imageUrl';
+import { keepImageUrl } from './imageUrl';
 import type { Gender, ReceiveGender } from './auth';
 
 export const GENDER_LABEL: Record<Gender | ReceiveGender, string> = {
@@ -30,11 +30,9 @@ export interface Profile {
 
 export const PROFILE_QUERY_KEY = ['profile'] as const;
 
-const getProfileImageId = (profileId: string) => `profile:${profileId}`;
-
 const keepProfileImage = (profile: Profile): Profile => ({
   ...profile,
-  profileImage: keepImageUrl(getProfileImageId(profile.id), profile.profileImage),
+  profileImage: keepImageUrl(`profile:${profile.id}`, profile.profileImage),
 });
 
 // 초코를 쓰는 API 응답의 잔액을 헤더 배지에 바로 반영
@@ -81,10 +79,7 @@ export const postProfileImage = async (file: File) => {
   const formData = new FormData();
   formData.append('image', await resizeImageForUpload(file));
 
-  const profile = await request<Profile>('post', '/api/v1/profile/image', formData);
-  forgetImageUrl(getProfileImageId(profile.id));
-
-  return keepProfileImage(profile);
+  return request<Profile>('post', '/api/v1/profile/image', formData).then(keepProfileImage);
 };
 
 export const useUploadProfileImageMutation = () => {
