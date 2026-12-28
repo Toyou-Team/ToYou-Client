@@ -74,7 +74,7 @@ export default function ConversationPage() {
     <div className={styles.pageWrapper}>
       <Header
         bordered
-        left={<BackButton link="/letter-box" />}
+        left={<BackButton onClick={() => router.push('/letter-box', { scroll: false })} />}
         center={getPartnerNickname(conversation.partner)}
         right={<IconButton icon={<IcMore />} label="더보기" onClick={() => setIsMenuSheetOpen(true)} />}
       />
