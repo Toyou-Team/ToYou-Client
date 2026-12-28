@@ -47,7 +47,8 @@ function NicknameForm() {
     }
   };
 
-  const isError = nickname !== '' && Boolean(nicknameError);
+  // 처음 빈칸일 때는 오류를 띄우지 않고, 입력했다가 지우면 띄운다
+  const isError = (nicknameInput !== null || nickname !== '') && Boolean(nicknameError);
 
   const helperText = isError ? nicknameError! : isAvailable ? '사용 가능한 닉네임입니다.' : NICKNAME_LENGTH_ERROR;
 
