@@ -127,10 +127,10 @@ export default function ConversationLetterPage() {
 
       <div ref={trackRef} className={styles.track} onScroll={handleScroll} {...dragHandlers}>
         <div className={clsx(styles.slides, hasNextLetter && styles.peekNext)}>
-          {items.map((message, index) => (
+          {items.map((message) => (
             <section
               key={message.id}
-              className={clsx(styles.slide, index === 0 && canReplyToLatest && styles.slideWithButton)}
+              className={styles.slide}
               style={message.image ? { backgroundImage: `url(${message.image.url})` } : undefined}
             >
               <div className={styles.letterWrapper}>

@@ -104,7 +104,7 @@ export function LetterCarousel({ deliveries, newLetterId, onSelect }: LetterCaro
             >
               <LetterCard
                 nickname={delivery.content.author.nickname}
-                message={delivery.content.body}
+                message={delivery.content.isTruncated ? `${delivery.content.body.trimEnd()}…` : delivery.content.body}
                 profileImage={delivery.content.author.profileImage?.url}
                 backgroundImage={delivery.content.image?.url}
                 isDarkBackground={!!delivery.content.image?.isDark}

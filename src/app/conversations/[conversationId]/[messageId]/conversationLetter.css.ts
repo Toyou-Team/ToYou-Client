@@ -55,17 +55,12 @@ export const slide = style({
   flexDirection: 'column',
   justifyContent: 'center',
 
-  padding: `${withSafeTop('11.6rem')} 2.4rem ${withSafeBottom('16rem')}`,
+  padding: `${withSafeTop('11.6rem')} 4.5rem ${withSafeBottom('12.9rem')}`,
 
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   scrollSnapAlign: 'start',
   scrollSnapStop: 'always',
-});
-
-// 하단에 답장 버튼이 뜨는 편지는 버튼에 가리지 않도록 아래 여백 추가
-export const slideWithButton = style({
-  paddingBottom: withSafeBottom('12.2rem'),
 });
 
 export const letterWrapper = style({
@@ -99,7 +94,7 @@ export const dots = style({
   justifyContent: 'center',
   gap: '0.6rem',
 
-  marginBottom: '9rem',
+  marginBottom: '5.9rem',
 });
 
 export const dot = style({

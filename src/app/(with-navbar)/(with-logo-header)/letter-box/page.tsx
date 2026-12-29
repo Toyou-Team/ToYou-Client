@@ -2,6 +2,7 @@
 
 import { useConversationsQuery } from '@/common/apis/conversation';
 import { useInfiniteScroll } from '@/common/hooks/useInfiniteScroll';
+import { useKeepScroll } from '@/common/hooks/useKeepScroll';
 import { useLeaveConversation } from '@/common/hooks/useLeaveConversation';
 import { ReceivedLetterList } from '@/components/letter-box/ReceivedLetterList/ReceivedLetterList';
 import { getPartnerNickname } from '@/utils/partner';
@@ -14,6 +15,8 @@ export default function LetterBoxPage() {
   const { openLeaveConfirm } = useLeaveConversation();
 
   const loadMoreRef = useInfiniteScroll(fetchNextPage, hasNextPage && !isFetchingNextPage);
+
+  useKeepScroll('letter-box', Boolean(conversations));
 
   if (isPending || !conversations) return null;
 

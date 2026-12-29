@@ -45,6 +45,7 @@ export const letter = style({
 
   width: '100%',
   gap: '1.6rem',
+  maxHeight: '40rem',
   minHeight: 0,
   marginBlock: 'auto',
 
@@ -63,7 +64,6 @@ export const messageWrapper = style({
 const fieldText = {
   gridArea: '1 / 1',
   minHeight: '6.6rem',
-  maxHeight: '29rem',
   padding: '0 2.5rem',
 
   ...vars.fontStyles.body,
