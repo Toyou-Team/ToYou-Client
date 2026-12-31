@@ -45,6 +45,7 @@ export const letter = style({
 
   width: '100%',
   gap: '1.6rem',
+  maxHeight: '40rem',
   minHeight: 0,
   marginBlock: 'auto',
 
@@ -63,7 +64,6 @@ export const messageWrapper = style({
 const fieldText = {
   gridArea: '1 / 1',
   minHeight: '6.6rem',
-  maxHeight: '29rem',
   padding: '0 2.5rem',
 
   ...vars.fontStyles.body,
@@ -72,6 +72,7 @@ const fieldText = {
 } as const;
 
 export const messageField = style({
+  position: 'relative',
   display: 'grid',
   minHeight: 0,
   paddingTop: '2rem',
@@ -95,6 +96,10 @@ export const message = style({
 
   backgroundColor: 'transparent',
   color: vars.color.neutral_900,
+
+  selectors: {
+    '&::-webkit-scrollbar': { display: 'none' },
+  },
 
   '::placeholder': {
     color: vars.color.neutral_600,

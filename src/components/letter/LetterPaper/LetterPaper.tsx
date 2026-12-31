@@ -1,4 +1,7 @@
+import { useRef } from 'react';
+
 import type { LetterContent } from '@/common/apis/delivery';
+import { LetterScrollBar } from '@/components/letter/LetterScrollBar/LetterScrollBar';
 import { fillChars } from '@/utils/text';
 
 import * as styles from './letterPaper.css';
@@ -18,14 +21,20 @@ const formatLetterDate = (isoString: string) => {
 
 export function LetterPaper({ letter, hiddenLength = 0 }: LetterPaperProps) {
   const { body, createdAt, spotify } = letter;
+  const bodyRef = useRef<HTMLParagraphElement>(null);
 
   return (
     <div className={styles.paper}>
       <article className={styles.letter}>
-        {hiddenLength > 0 ? (
-          <>
-            <p className={styles.body}>{body}</p>
+        <div className={styles.bodyWrapper}>
+          <p ref={bodyRef} className={styles.body}>
+            {body}
+          </p>
+          <LetterScrollBar targetRef={bodyRef} text={body} />
+        </div>
 
+        {hiddenLength > 0 && (
+          <>
             <div className={styles.divider}>
               <span className={styles.dividerText}>편지를 선택하면 온전히 열려요.</span>
             </div>
@@ -35,8 +44,6 @@ export function LetterPaper({ letter, hiddenLength = 0 }: LetterPaperProps) {
               {fillChars(body, hiddenLength)}
             </p>
           </>
-        ) : (
-          <p className={styles.body}>{body}</p>
         )}
 
         <time className={styles.date} dateTime={createdAt}>

@@ -21,7 +21,7 @@ import {
   useUploadProfileImageMutation,
 } from '@/common/apis/profile';
 import { getNicknameError, getNicknameServerError, NICKNAME_LENGTH_ERROR, NICKNAME_MAX_LENGTH } from '@/utils/nickname';
-import { countChars, sliceChars } from '@/utils/text';
+import { sliceChars } from '@/utils/text';
 
 import * as styles from './edit.css';
 
@@ -55,8 +55,6 @@ export default function MyPageEditPage() {
   const { checkError } = useNicknameCheck(trimmed, isChanged && !localError);
   const nicknameError = serverError ?? localError ?? checkError ?? null;
   const isValidNickname = !nicknameError;
-  const isFull = nicknameInput !== null && countChars(nickname) >= NICKNAME_MAX_LENGTH;
-  const isError = (nickname !== '' && !isValidNickname) || isFull;
 
   const handleNicknameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setNicknameInput(sliceChars(e.target.value, NICKNAME_MAX_LENGTH));
@@ -159,11 +157,11 @@ export default function MyPageEditPage() {
         <div className={styles.nicknameFieldWrapper}>
           <span className={styles.fieldLabel}>닉네임</span>
           <TextField
-            isError={isError}
+            isError={!isValidNickname}
             value={nickname}
             onChange={handleNicknameChange}
             helperText={nicknameError ?? NICKNAME_LENGTH_ERROR}
-            helperTextType={isError ? 'error' : 'default'}
+            helperTextType={nicknameError ? 'error' : 'default'}
           />
         </div>
 
