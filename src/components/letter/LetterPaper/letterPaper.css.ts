@@ -21,15 +21,30 @@ export const letter = style({
   padding: '2rem 2.5rem',
 });
 
+export const bodyWrapper = style({
+  position: 'relative',
+  display: 'flex',
+  flexDirection: 'column',
+
+  marginInline: '-2.5rem',
+  paddingInline: '2.5rem',
+  minHeight: 0,
+});
+
 export const body = style({
   minHeight: 0,
   overflowY: 'auto',
-  overscrollBehavior: 'contain',
+  overscrollBehaviorY: 'contain',
+  scrollbarWidth: 'none',
 
   ...vars.fontStyles.body,
   color: vars.color.neutral_900,
   whiteSpace: 'pre-line',
   wordBreak: 'keep-all',
+
+  selectors: {
+    '&::-webkit-scrollbar': { display: 'none' },
+  },
 });
 
 export const divider = style({
