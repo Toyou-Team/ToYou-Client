@@ -72,6 +72,7 @@ const fieldText = {
 } as const;
 
 export const messageField = style({
+  position: 'relative',
   display: 'grid',
   minHeight: 0,
   paddingTop: '2rem',
@@ -95,6 +96,10 @@ export const message = style({
 
   backgroundColor: 'transparent',
   color: vars.color.neutral_900,
+
+  selectors: {
+    '&::-webkit-scrollbar': { display: 'none' },
+  },
 
   '::placeholder': {
     color: vars.color.neutral_600,

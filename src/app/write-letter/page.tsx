@@ -8,6 +8,7 @@ import Button from '@/components/common/Button/Button';
 import * as styles from './write-letter.css';
 import { IcClose, IcImage, IcMusic } from '@/assets/icons';
 import { ImageActionSheet } from '@/components/common/ImageActionSheet/ImageActionSheet';
+import { LetterScrollBar } from '@/components/letter/LetterScrollBar/LetterScrollBar';
 import { MusicPicker } from '@/components/write-letter/MusicPicker/MusicPicker';
 import { SelectedTrackChip } from '@/components/write-letter/SelectedTrackChip/SelectedTrackChip';
 import type { SpotifyTrack } from '@/common/apis/music';
@@ -52,6 +53,7 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
   const [selectedTrack, setSelectedTrack] = useState<SpotifyTrack | null>(null);
   const [isMusicPickerOpen, setIsMusicPickerOpen] = useState(false);
 
+  const messageRef = useRef<HTMLTextAreaElement>(null);
   // 같은 답장을 재전송할 때는 같은 id 를 쓰고, 내용을 고치면 새로 만든다
   const clientMessageIdRef = useRef<string | null>(null);
 
@@ -281,12 +283,14 @@ export default function WriteLetterPage({ searchParams }: WriteLetterPageProps) 
         <div className={styles.messageWrapper}>
           <div className={styles.messageField} data-value={message || writingPrompt || ''}>
             <textarea
+              ref={messageRef}
               value={message}
               onChange={handleMessageChange}
               onCompositionEnd={(e) => setMessage(sliceChars(e.currentTarget.value, MAX_LENGTH))}
               placeholder={writingPrompt ?? undefined}
               className={styles.message}
             />
+            <LetterScrollBar targetRef={messageRef} text={message} />
           </div>
 
           <span className={styles.characterCount}>

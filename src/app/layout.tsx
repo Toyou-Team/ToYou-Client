@@ -36,8 +36,10 @@ const montserratWithNumber = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'To You',
-  description: 'To You',
+  metadataBase: new URL('https://to-you.kr'),
+  title: '투유(To You) | 편지로 이어지는 대화',
+  description: '편지를 쓰고, 결이 맞는 사람과 대화가 이어지는 경험',
+  openGraph: { type: 'website', siteName: '투유(To You)', locale: 'ko_KR' },
   // 홈 화면에 추가한 웹앱에서만 적용
   other: { 'apple-mobile-web-app-status-bar-style': 'black-translucent' },
 };
